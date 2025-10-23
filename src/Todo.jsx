@@ -53,15 +53,12 @@ let deleteTodo=(id)=>{4
     return{
         ...todo,
         isDone:true,
-        setStyle }}
+         }}
         else{
             return todo;
         }} ))
  }
 
- let setStyle={
-    textDecoration:"line-through",
- }
  
 
     return(
@@ -75,9 +72,9 @@ let deleteTodo=(id)=>{4
         <ul>
                 {todos.map((todo)=>(
                      <li key={todo.id}>
-                    <span style={{color:"white"}}>{todo.task}</span>
+                    <span style={todo.isDone ? {textDecorationLine:"line-through"}:{}}>{todo.task}</span>
                     &nbsp; &nbsp;
-                    <button onClick={()=>deleteTodo(todo.id)} className="mb-3">Delete</button>&nbsp; &nbsp;
+                    <button onClick={()=>deleteTodo(todo.id)}>Delete</button>&nbsp; &nbsp;
                     <button onClick={()=>updateOne(todo.id)}>Update To UpperCase</button>&nbsp; &nbsp;
                     <button onClick={()=>MarkDone(todo.isDone)}>Mark as Done</button>
                   </li>
